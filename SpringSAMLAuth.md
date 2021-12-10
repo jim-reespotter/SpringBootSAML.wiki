@@ -87,3 +87,15 @@ Edit the configure method in SAMLSecurityConfig:
 ```
 This configures the metadata endpoint at: http://localhost:8080/saml2/authenticate/MySAMLApp
 (Where **MySAMLApp** will match application.yml relyingparty.registration)
+
+### Linking in the IdP
+you now are in a posistion to exchange metadata (actually, the sP has already pulled the IdP's metadata as defined in application.yml when it started up)
+- Save the metdata file from http://localhost:8080/saml2/service-provider-metadata/MySAMLApp
+- upload it at https://samltest.id/upload.php
+Its not easy to test this bit, find out if its worked in a mo..
+
+### Securing content
+Edit the http. stanza in SAMLSecurityConfig/configure:
+- replace `permitAll()` with `authenticated()`
+Restart the SrpingBoot app, browse to http://localhost:8080
+
