@@ -18,7 +18,7 @@ Being a Shib fan I'll include setup required for that. shib is about as complica
 
 Steps:
 - [Set up a SpringBoot webapp with no authentication](SimpleSpringBoot/)
-- [Add the SAML-y auth bits]
+- [Add the SAML-y auth bits](SpringSAMLAuth)
 - IdP:
   - [configure shib IdP interoperability](ShibInteroperability/)
   - [configure samltest.id interoperability]
