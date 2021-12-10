@@ -34,7 +34,7 @@ The plan with SAML is that you can pass authentication off to a trusted 3rd part
 ```
 (should still log in as before)
 
-### Tweak security, metadata
+### Add necessary SAML keys, inform sP of the details of the IdP
 We need to generate a public and private key for SAML signing in src/main/resources/credentials/ - change to that folder and run:
 
 `openssl req -newkey rsa:2048 -new -nodes -x509 -days 3650 -keyout private.key -out public.cer`
@@ -53,8 +53,37 @@ spring:
                 - private-key-location: "classpath:credentials/private.key"
                   certificate-location: "classpath:credentials/public.cer"
             identityprovider:
-              singlesignon:
-                sign-request: false
               entity-id: https://mysamlapp.stuff.things/sp
-              metadata-uri: https://idp.pies.lan/idp/shibboleth
+              metadata-uri: https://samltest.id/saml/idp
 ```
+Key points here: 
+- metadata-uri needs to exist
+- entity-id doesn't need to exist - its just a name for your sP
+On a good day this will still work as an unauthenticated app.
+
+### Configure the metadata provider endpoint
+Add an autowired attribute to the SAMLSecurityconfig class:
+```
+    @Autowired
+    RelyingPartyRegistrationRepository relyingPartyRegistrationRepository;
+```
+Edit the configure method in SAMLSecurityConfig:
+```
+    protected void configure(HttpSecurity http) throws Exception {
+
+        RelyingPartyRegistrationResolver relyingPartyRegistrationResolver =
+        new DefaultRelyingPartyRegistrationResolver(this.relyingPartyRegistrationRepository);
+
+        Saml2MetadataFilter filter = new Saml2MetadataFilter(relyingPartyRegistrationResolver, new OpenSamlMetadataResolver());
+        
+        http
+            .saml2Login(withDefaults())
+                .addFilterBefore(filter, Saml2WebSsoAuthenticationFilter.class)
+                .antMatcher("/**")
+            .authorizeRequests()
+                .anyRequest()
+                .permitAll();
+    }
+```
+This configures the metadata endpoint at: http://localhost:8080/saml2/authenticate/MySAMLApp
+(Where **MySAMLApp** will match application.yml relyingparty.registration)
