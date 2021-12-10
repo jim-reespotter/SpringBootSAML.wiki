@@ -13,3 +13,12 @@ For testing:
 - https://samltest.id/
 
 Being a Shib fan I'll include setup required for that. shib is about as complicated as it gets, everything else you should be able to seek inspiration from then notes here.
+
+Steps:
+- [Set up a SpringBoot webapp with no authentication]
+- [Add the SAML-y auth bits]
+- IdP:
+  - [configure shib IdP interoperability]
+  - [configure samltest.id interoperability]
+- [use the app to examine the released SAML assertion]
+- [control access to you app based on assertions]
