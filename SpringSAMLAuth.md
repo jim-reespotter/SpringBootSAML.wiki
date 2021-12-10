@@ -35,12 +35,12 @@ The plan with SAML is that you can pass authentication off to a trusted 3rd part
 (should still log in as before)
 
 ### Tweak security, metadata
-- We need to generate a public and private key for SAML signing in src/main/resources/credentials/ - change to that folder run  
+We need to generate a public and private key for SAML signing in src/main/resources/credentials/ - change to that folder and run:
 
 `openssl req -newkey rsa:2048 -new -nodes -x509 -days 3650 -keyout private.key -out public.cer`
 (Answer the questions as you will, they make no difference here)  
 
-- Add the following to application.yml:
+Add the following to application.yml:
 ```
 spring:
   security:
@@ -52,4 +52,9 @@ spring:
               credentials:
                 - private-key-location: "classpath:credentials/private.key"
                   certificate-location: "classpath:credentials/public.cer"
+            identityprovider:
+              singlesignon:
+                sign-request: false
+              entity-id: https://mysamlapp.stuff.things/sp
+              metadata-uri: https://idp.pies.lan/idp/shibboleth
 ```
