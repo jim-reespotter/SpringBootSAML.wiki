@@ -18,7 +18,7 @@ Steps:
 - [Set up a SpringBoot webapp with no authentication]
 - [Add the SAML-y auth bits]
 - IdP:
-  - [configure shib IdP interoperability]
+  - {{ configure shib IdP interoperability }}
   - [configure samltest.id interoperability]
 - [use the app to examine the released SAML assertion]
 - [control access to you app based on assertions]
