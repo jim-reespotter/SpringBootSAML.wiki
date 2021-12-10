@@ -24,20 +24,30 @@ The plan with SAML is that you can pass authentication off to a trusted 3rd part
   - annotate it @EnableWebSecurity
   - extend it with WebSecurityConfigurerAdapter
   - add imports (from org.springframework.security.config.annotation.web.configuration)
-(Running it now gives a login box)
+  - add a new method:
+```
+    protected void configure(HttpSecurity http) throws Exception {
+        http
+            .authorizeRequests()
+                .anyRequest().permitAll();
+    }
+```
+(should still log in as before)
 
 ### Tweak security, metadata
 - We need to generate a public and private key for SAML signing in src/main/resources/credentials/ - change to that folder run  
 
 `openssl req -newkey rsa:2048 -new -nodes -x509 -days 3650 -keyout private.key -out public.cer`
-Add the following to application.yml:
+(Answer the questions as you will, they make no difference here)  
+
+- Add the following to application.yml:
 ```
 spring:
   security:
     saml2:
       relyingparty:
         registration:
-          ShibReporter:
+          MySAMLApp:
             signing:
               credentials:
                 - private-key-location: "classpath:credentials/private.key"
