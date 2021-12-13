@@ -63,7 +63,7 @@ Key points here:
 On a good day this will still work as an unauthenticated app.
 
 ### Configure the metadata provider endpoint
-In this step we create a URL from which you can retrieve this sP's metadata:
+In this step we create a URL from which you can retrieve this sP's metadata ([SAMLSecurityConfig.java](https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/java/stuff/things/SprintBootSAML/SAMLSecurityConfig.java)):
 Add an autowired attribute to the SAMLSecurityconfig class:
 ```
     @Autowired
@@ -99,7 +99,7 @@ you now are in a posistion to exchange metadata (actually, the sP has already pu
 Now browse to http://localhost:8080/saml2/authenticate/MySAMLApp again - you should get taken to the IdP, login (rick/psych)
 
 ### Securing content
-Edit the http. stanza in SAMLSecurityConfig/configure:
+Edit the http. stanza in [SAMLSecurityConfig.java](https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/java/stuff/things/SprintBootSAML/SAMLSecurityConfig.java)/configure:
 - replace `permitAll()` with `authenticated()`
 Restart the SrpingBoot app, browse to http://localhost:8080 - you should be taken to an authentication page, then back to index.html
 
