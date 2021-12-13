@@ -104,7 +104,7 @@ Edit the http. stanza in [SAMLSecurityConfig.java](https://github.com/jim-reespo
 Restart the SrpingBoot app, browse to http://localhost:8080 - you should be taken to an authentication page, then back to index.html
 
 Next up:
-- retrieving attributes
-- filtering whether the authentication is accepted
-- setting endpoints and metadata name (all currently localhost)
+- [retrieving attributes](retrievingAttributes)
+- [filtering whether the authentication is accepted](filteringAuth)
+- [tweaking endpoints and metadata details](tweakingMetadata)
 
