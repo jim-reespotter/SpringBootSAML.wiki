@@ -20,7 +20,8 @@ The plan with SAML is that you can pass authentication off to a trusted 3rd part
   - spring-security-saml2-service-provider
 (should still run but now present a login page)
 
-### Base security class (https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/java/stuff/things/SprintBootSAML/SAMLSecurityConfig.java), (https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/resources/application.yml):
+### Base security class:
+- [SAMLSecurityConfig.java](https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/java/stuff/things/SprintBootSAML/SAMLSecurityConfig.java), (https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/resources/application.yml):
 - Rename src/main/resources/application.properties to application.yml
 - Add a new java class under src/main/java/stuff/things/SpringBootSAML.java
   - annotate it @EnableWebSecurity
