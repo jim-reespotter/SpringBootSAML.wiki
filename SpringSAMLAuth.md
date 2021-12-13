@@ -13,10 +13,10 @@ The plan with SAML is that you can pass authentication off to a trusted 3rd part
 
 ## Steps:
 ### Security dependencies:
-- Add Spring security bits to build.gradle - dependencies:
+- Add Spring security bits to build.gradle: dependencies:
   - spring-security-config
   - spring-security-saml2-service-provider
-(should still run as before, no auth. run gradle build if it doesn't compile?)
+(should still run but now present a login page)
 
 ### Base security class:
 - Rename src/main/resources/application.properties to application.yml
@@ -32,7 +32,7 @@ The plan with SAML is that you can pass authentication off to a trusted 3rd part
                 .anyRequest().permitAll();
     }
 ```
-(should still log in as before)
+(re-run it, should now present index page again, no login)
 
 ### Add necessary SAML keys, inform sP of the details of the IdP
 We need to generate a public and private key for SAML signing in src/main/resources/credentials/ - change to that folder and run:
@@ -53,15 +53,14 @@ spring:
                 - private-key-location: "classpath:credentials/private.key"
                   certificate-location: "classpath:credentials/public.cer"
             identityprovider:
-              entity-id: https://mysamlapp.stuff.things/sp
               metadata-uri: https://samltest.id/saml/idp
 ```
 Key points here: 
-- metadata-uri needs to exist
-- entity-id doesn't need to exist - its just a name for your sP
+- metadata-uri needs to exist - it will pull the metadata from this site on startup
 On a good day this will still work as an unauthenticated app.
 
 ### Configure the metadata provider endpoint
+In this step we create a URL from which you can retrieve this sP's metadata:
 Add an autowired attribute to the SAMLSecurityconfig class:
 ```
     @Autowired
@@ -77,7 +76,7 @@ Edit the configure method in SAMLSecurityConfig:
         Saml2MetadataFilter filter = new Saml2MetadataFilter(relyingPartyRegistrationResolver, new OpenSamlMetadataResolver());
         
         http
-            .saml2Login(withDefaults())
+            .saml2Login(withDefaults())     // needs import static org.springframework.security.config.Customizer.withDefaults;
                 .addFilterBefore(filter, Saml2WebSsoAuthenticationFilter.class)
                 .antMatcher("/**")
             .authorizeRequests()
@@ -85,17 +84,24 @@ Edit the configure method in SAMLSecurityConfig:
                 .permitAll();
     }
 ```
-This configures the metadata endpoint at: http://localhost:8080/saml2/authenticate/MySAMLApp
+This configures the metadata endpoint at: http://localhost:8080/saml2/service-provider-metadata/MySAMLApp - this url will present you with the XML metadata required by the IdP
 (Where **MySAMLApp** will match application.yml relyingparty.registration)
+restart the applciation - its also useful to debu at this point: gradle bootRun --debug
+http://localhost:8080 should still take you to your index page, but you can force authentication with: http://localhost:8080/saml2/authenticate/MySAMLApp (which will fail probably)
 
 ### Linking in the IdP
 you now are in a posistion to exchange metadata (actually, the sP has already pulled the IdP's metadata as defined in application.yml when it started up)
 - Save the metdata file from http://localhost:8080/saml2/service-provider-metadata/MySAMLApp
 - upload it at https://samltest.id/upload.php
-Its not easy to test this bit, find out if its worked in a mo..
+Now browse to http://localhost:8080/saml2/authenticate/MySAMLApp again - you should get taken to the IdP, login (rick/psych)
 
 ### Securing content
 Edit the http. stanza in SAMLSecurityConfig/configure:
 - replace `permitAll()` with `authenticated()`
-Restart the SrpingBoot app, browse to http://localhost:8080
+Restart the SrpingBoot app, browse to http://localhost:8080 - you should be taken to an authentication page, then back to index.html
+
+Next up:
+- retrieving attributes
+- filtering whether the authentication is accepted
+- setting endpoints and metadata name (all currently localhost)
 
