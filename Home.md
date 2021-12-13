@@ -18,7 +18,7 @@ Being a Shib fan I'll include setup required for that. shib is about as complica
 
 Steps:
 - [Set up a SpringBoot webapp with no authentication](SimpleSpringBoot/)
-- [Add the SAML-y auth bits](SpringSAMLAuth)
+- (Add the SAML-y auth bits)[SpringSAMLAuth]
 - [retrieving attributes](retrieving attributes)
 - [filtering whether the authentication is accepted](filtering whether the authentication is accepted)
 - [tweaking endpoints and metadata details](tweaking endpoints and metadata details)
