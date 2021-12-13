@@ -13,9 +13,10 @@ Go to: https://start.spring.io/
 - Artifact: SpringBootSAML
 - Jar
 - Java 11
-Dependencies: Spring Web
-- Generate, unzip into directory
-Open that directory in VSCode
+- Dependencies: Spring Web
+- Generate
+- unzip into directory
+- Open that directory in VSCode
 
 ## In VSCode:
 - build and run in a terminal (gradle bootRun)
