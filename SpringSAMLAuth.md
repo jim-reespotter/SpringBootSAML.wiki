@@ -5,6 +5,8 @@ This is the tricky bit. There are a few points here...
 - Its not easy to get an IdP working
 - If this doesn't work, its hard to tell if its the IdP or sP going wrong.
 
+Code available here: https://github.com/jim-reespotter/SpringBootSAML/tree/BasicSAML
+
 ## Prereqs:
 Simple SpringBoot webapp is working
 
@@ -13,12 +15,12 @@ The plan with SAML is that you can pass authentication off to a trusted 3rd part
 
 ## Steps:
 ### Security dependencies:
-- Add Spring security bits to build.gradle: dependencies:
+- Add Spring security bits to build.gradle (https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/build.gradle): dependencies:
   - spring-security-config
   - spring-security-saml2-service-provider
 (should still run but now present a login page)
 
-### Base security class:
+### Base security class (https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/java/stuff/things/SprintBootSAML/SAMLSecurityConfig.java), (https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/resources/application.yml):
 - Rename src/main/resources/application.properties to application.yml
 - Add a new java class under src/main/java/stuff/things/SpringBootSAML.java
   - annotate it @EnableWebSecurity
