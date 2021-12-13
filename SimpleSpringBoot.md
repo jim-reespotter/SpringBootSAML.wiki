@@ -14,7 +14,7 @@ Go to: https://start.spring.io/
 - Jar
 - Java 11
 Dependencies: Spring Web
--> Generate, unzip into directory
+- Generate, unzip into directory
 Open that directory in VSCode
 
 ## In VSCode:
