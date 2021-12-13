@@ -17,10 +17,10 @@ public class AttributeReporterController {
         for (String attName : principal.getAttributes().keySet()) {
             result += attName+": " + principal.getAttributes().get(attName)+"<br/>\n";
         }
-		return result;
-	}
+	return result;
+    }
 }
-}
+
 ```
 See [Saml2AuthenticatedPrincipal JavaDocs](https://javadoc.io/doc/org.springframework.security/spring-security-saml2-service-provider/latest/org/springframework/security/saml2/provider/service/authentication/DefaultSaml2AuthenticatedPrincipal.html)
 
