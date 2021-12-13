@@ -8,6 +8,7 @@ This should be straightforward (I hope) - prereqs:
 ## Getting the code:
 Go to: https://start.spring.io/
 - Gradle project
+- SpringBoot 2.6.1
 - Group: stuff.things
 - Artifact: SpringBootSAML
 - Jar
