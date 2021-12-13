@@ -15,7 +15,7 @@ The plan with SAML is that you can pass authentication off to a trusted 3rd part
 
 ## Steps:
 ### Security dependencies:
-- Add Spring security bits to build.gradle (https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/build.gradle): dependencies:
+- Add Spring security bits to build.gradle []build.gradle](https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/build.gradle): dependencies:
   - spring-security-config
   - spring-security-saml2-service-provider
 (should still run but now present a login page)
