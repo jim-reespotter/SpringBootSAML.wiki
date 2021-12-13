@@ -43,7 +43,7 @@ We need to generate a public and private key for SAML signing in src/main/resour
 `openssl req -newkey rsa:2048 -new -nodes -x509 -days 3650 -keyout private.key -out public.cer`
 (Answer the questions as you will, they make no difference here)  
 
-Add the following to application.yml:
+Add the following to [application.yml](https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/resources/application.yml):
 ```
 spring:
   security:
