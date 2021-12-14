@@ -36,6 +36,11 @@ class Saml2LoginSettings implements Customizer <Saml2LoginConfigurer<HttpSecurit
 
 ```
 the 'stuff' in this case is a bit involved... authorities are defined in Authentication but are read only, so we need to jump through some hoops:
+[SAML2LoginSettings.java](https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/java/stuff/things/SprintBootSAML/Saml2LoginSettings.java):
+* create the new authority ("ADMIN" in this case)
+* add it and the existing authorities to a new collection
+* create a new Saml2Authentication with bits form the original Saml2Authentication, replacing the list of authorities
+* tell the relevant places of the new Authentication
 ```
 private Saml2Authentication assignAuthorities (Authentication authentication, HttpServletRequest request) {
         Collection<SimpleGrantedAuthority> oldAuthorities = (Collection<SimpleGrantedAuthority>)SecurityContextHolder.getContext()
@@ -58,3 +63,4 @@ private Saml2Authentication assignAuthorities (Authentication authentication, Ht
         return sAuth;
     }
 ```
+If you want conditional authorities based on assertions, add conditionals as required.
