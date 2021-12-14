@@ -11,9 +11,26 @@ In SAML (a la federated, education) there is a convention to release specific va
             .antMatchers("/attributes").hasAuthority("ADMIN")
             .anyRequest().authenticated();
 ```
-- so they need ADMIN authority to access /attributes
+- they need ADMIN authority to access /attributes
+- processing of authorities done in saml2Login(settings)
 
 [SAML2LoginSettings.java(https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/java/stuff/things/SprintBootSAML/Saml2LoginSettings.java):
 ```
+@Component
+class Saml2LoginSettings implements Customizer <Saml2LoginConfigurer<HttpSecurity>> {
+
+    @Override
+    public void customize(Saml2LoginConfigurer<HttpSecurity> t) {
+   
+        t.successHandler(new SavedRequestAwareAuthenticationSuccessHandler() {
+
+            @Override
+            public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
+                    Authentication authentication) throws IOException, ServletException {
+
+                // do stuff here...
+
+                super.onAuthenticationSuccess(request, response, authentication);
+            }
 
 ```
