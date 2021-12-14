@@ -14,7 +14,7 @@ In SAML (a la federated, education) there is a convention to release specific va
 - they need ADMIN authority to access /attributes
 - processing of authorities done in saml2Login(settings)
 
-[SAML2LoginSettings.java(https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/java/stuff/things/SprintBootSAML/Saml2LoginSettings.java):
+[SAML2LoginSettings.java](https://github.com/jim-reespotter/SpringBootSAML/blob/BasicSAML/src/main/java/stuff/things/SprintBootSAML/Saml2LoginSettings.java):
 ```
 @Component
 class Saml2LoginSettings implements Customizer <Saml2LoginConfigurer<HttpSecurity>> {
@@ -29,8 +29,32 @@ class Saml2LoginSettings implements Customizer <Saml2LoginConfigurer<HttpSecurit
                     Authentication authentication) throws IOException, ServletException {
 
                 // do stuff here...
+                authentication = assignAuthorities (authentication, request);
 
                 super.onAuthenticationSuccess(request, response, authentication);
             }
 
+```
+the 'stuff' in this case is a bit involved... authorities are defined in Authentication but are read only, so we need to jump through some hoops:
+```
+private Saml2Authentication assignAuthorities (Authentication authentication, HttpServletRequest request) {
+        Collection<SimpleGrantedAuthority> oldAuthorities = (Collection<SimpleGrantedAuthority>)SecurityContextHolder.getContext()
+                .getAuthentication().getAuthorities();
+
+        SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ADMIN");
+        List<SimpleGrantedAuthority> updatedAuthorities = new ArrayList<SimpleGrantedAuthority>();
+        updatedAuthorities.add(authority);
+        updatedAuthorities.addAll(oldAuthorities);
+
+        Saml2Authentication sAuth = (Saml2Authentication) authentication;
+
+        sAuth = new Saml2Authentication(
+                (AuthenticatedPrincipal) SecurityContextHolder.getContext().getAuthentication().getPrincipal(),
+                sAuth.getSaml2Response(),
+                updatedAuthorities
+        );
+        SecurityContextHolder.getContext().setAuthentication(sAuth);
+
+        return sAuth;
+    }
 ```
